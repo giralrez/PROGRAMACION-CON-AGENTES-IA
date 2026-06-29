@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predicciones vs Realidad — IA y programación · Línea del tiempo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-hover: #f8f9fb;
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0d9488;
+      --accent-bg: rgba(13, 148, 136, 0.08);
+      --reality: #b45309;
+      --reality-bg: rgba(180, 83, 9, 0.08);
+      --radius: 12px;
+      --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Progress bar */
+    .progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 100;
+      background: var(--line);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--reality));
+      transition: width 0.15s ease;
+    }
+
+    .wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 120px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .hero-label span {
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 24px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      position: relative;
+      margin-top: 48px;
+      padding-left: 40px;
+    }
+
+    .timeline-rail {
+      position: absolute;
+      left: 19px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--line);
+    }
+
+    /* ===== ITEM ===== */
+    .item {
+      position: relative;
+      margin-bottom: 36px;
+      padding: 28px 28px 28px 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease;
+    }
+    .item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .item:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+      border-color: #cdd5df;
+    }
+
+    /* Timeline dot + number */
+    .item-marker {
+      position: absolute;
+      left: -56px;
+      top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .item-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .item-num {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== ITEM CONTENT ===== */
+    .item-date {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .item-persona {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .item-persona img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--line);
+      flex-shrink: 0;
+    }
+    .item-persona .info {
+      display: flex;
+      flex-direction: column;
+    }
+    .item-persona .nombre {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .item-persona .cargo {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Prophecy block */
+    .prophecy {
+      display: flex;
+      gap: 16px;
+      margin: 16px 0;
+      padding: 16px 20px;
+      background: var(--accent-bg);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+    .prophecy-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--accent);
+    }
+    .prophecy blockquote {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+
+    /* Context block */
+    .contexto {
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .contexto strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Reality block */
+    .reality {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+      padding: 16px 20px;
+      background: var(--reality-bg);
+      border-radius: 8px;
+      border-left: 3px solid var(--reality);
+    }
+    .reality-icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--reality);
+    }
+    .reality-content {
+      font-size: 0.9rem;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+    .reality-content strong {
+      color: var(--reality);
+      font-weight: 600;
+    }
+
+    /* ===== SUMMARY ITEM ===== */
+    .item.summary {
+      border-left: 3px solid var(--reality);
+    }
+    .item.summary .item-dot {
+      background: var(--reality);
+      box-shadow: 0 0 0 1px var(--reality);
+    }
+
+    /* ===== DATA LIST IN SUMMARY ===== */
+    .data-list {
+      margin: 12px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .data-list li {
+      display: flex;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 0.88rem;
+      color: var(--text-2);
+      border-bottom: 1px solid var(--line);
+    }
+    .data-list li:last-child {
+      border-bottom: none;
+    }
+    .data-list .data-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 4px;
+      background: var(--line);
+      color: var(--text-2);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--line);
+      padding-top: 32px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px 60px; }
+      .hero { padding: 80px 0 60px; }
+      .hero h1 { font-size: 1.6rem; }
+      .hero p { font-size: 0.95rem; }
+
+      .timeline { padding-left: 28px; }
+      .timeline-rail { left: 13px; }
+
+      .item { padding: 20px 18px; margin-bottom: 24px; }
+      .item-marker { left: -40px; }
+      .item-dot { width: 12px; height: 12px; border-width: 2px; }
+      .item-num { display: none; }
+
+      .prophecy, .reality {
+        padding: 14px 14px;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .prophecy-icon, .reality-icon { font-size: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .item { opacity: 1; transform: none; }
+      .progress-bar { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" role="progressbar" aria-label="Progreso de lectura">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main class="wrap">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <p class="hero-label"><span></span> Línea del tiempo · 2022 – 2026</p>
+      <h1>“Los programadores van a desaparecer”<br />— Las profecías de los CEOs <em>y la realidad</em></h1>
+      <p>
+        Desde que ChatGPT irrumpió en 2022, los líderes de las grandes tecnológicas compiten por ver quién
+        predice el fin de los programadores con más rotundidad. Cada declaración genera titulares, alimenta
+        el hype y —casualmente— impulsa los productos que venden. Esta línea del tiempo recopila las
+        profecías más sonadas, el negocio que hay detrás y lo que realmente ocurrió.
+      </p>
+    </section>
+
+    <!-- ===== TIMELINE ===== -->
+    <section class="timeline">
+      <div class="timeline-rail"></div>
+
+      <!-- 1 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">01</span>
+        </div>
+        <span class="item-date">Noviembre 2022</span>
+        <div class="item-persona">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=100&h=100&fit=crop&crop=center" alt="ChatGPT" loading="lazy" />
+          <div class="info">
+            <span class="nombre">ChatGPT</span>
+            <span class="cargo">OpenAI lanza su modelo al público</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>ChatGPT es el producto de IA que más rápido ha alcanzado 100 millones de usuarios en la historia.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>El detonante:</strong> OpenAI pone GPT-3.5 en manos de cualquier persona con conexión a internet.
+          El mundo descubre que una IA puede escribir código, redactar emails y responder preguntas complejas.
+          Se enciende la chispa del debate: ¿y si esto reemplaza a los programadores?
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">02</span>
+        </div>
+        <span class="item-date">2023</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Jensen_Huang_2023.jpg/320px-Jensen_Huang_2023.jpg" alt="Jensen Huang" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Jensen Huang</span>
+            <span class="cargo">CEO de Nvidia</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>Everyone is a programmer now — you just have to say something to the computer.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> Nvidia vendía sus GPUs y plataforma CUDA como el hardware
+          imprescindible para IA. Si "todos son programadores", más empresas necesitan GPUs.
+          La capitalización de Nvidia pasó de ~$360B a más de $2T en dos años.
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> Según estudios de Bain, las ganancias reales de productividad con
+          asistentes de IA son del 10-15%, no del 100%. La investigación METR mostró que desarrolladores
+          experimentados con IA fueron un 19% <em>más lentos</em> en tareas complejas. Decirle a un ordenador
+          lo que quieres no es programar — es especificar requerimientos, y esa siempre fue la parte difícil.</span>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">03</span>
+        </div>
+        <span class="item-date">2023</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Elon_Musk_Royal_Society_%28crop1%29.jpg/320px-Elon_Musk_Royal_Society_%28crop1%29.jpg" alt="Elon Musk" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Elon Musk</span>
+            <span class="cargo">CEO de Tesla, SpaceX, xAI</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>AI will write anything from the majority to all code within 5 years. Soon after, it will eliminate the need for code entirely.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> Musk fundó xAI y lanzó Grok para competir con ChatGPT.
+          Su relato apocalíptico genera atención mediática, impulsa el interés en xAI y posiciona
+          a Grok como alternativa "sin censura". Cada declaración es un titular que promociona su ecosistema.
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> Han pasado 3 años desde esa predicción y el código no ha desaparecido.
+          En 2026 Musk volvió a decir que "coding estará muerto a fin de año". Los plazos se mueven,
+          los programadores siguen aquí. La demanda global de desarrolladores subió un 34% según McKinsey.</span>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">04</span>
+        </div>
+        <span class="item-date">2023</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Thomas_Dohmke_2023.png/320px-Thomas_Dohmke_2023.png" alt="Thomas Dohmke" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Thomas Dohmke</span>
+            <span class="cargo">CEO de GitHub</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>Sooner than later, 80% of the code is going to be written by Copilot. And that doesn't mean the developer is going to be replaced.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> GitHub Copilot cuesta $19/mes por desarrollador.
+          Microsoft (propietaria de GitHub) necesitaba justificar la inversión multimillonaria en OpenAI
+          y demostrar que su producto estrella era indispensable. La segunda parte de la frase ("no reemplaza")
+          suele perderse en los titulares.
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> Un estudio de CodeRabbit (2025) encontró que el código generado por IA
+          contiene 1.7 veces más bugs que el escrito por humanos. El 80% del código escrito por IA sigue
+          siendo una aspiración, no un hecho. Los desarrolladores copilotan, pero no desaparecen.</span>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">05</span>
+        </div>
+        <span class="item-date">Agosto 2024</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Matt_Garman_AWS.jpg/320px-Matt_Garman_AWS.jpg" alt="Matt Garman" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Matt Garman</span>
+            <span class="cargo">CEO de AWS (Amazon Web Services)</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>If you're a software developer, coding as a skill… it may be that a lot of that coding work goes away in 24 months.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> Amazon lanzó Amazon Q, su asistente de IA para desarrolladores.
+          Si los desarrolladores creen que su trabajo está en riesgo, las empresas adoptarán más rápido
+          las herramientas de Amazon Q y AWS. El mensaje: "compra nuestro AI o te quedas atrás".
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> Agosto 2026 — han pasado 24 meses. El trabajo de codificación no ha
+          "desaparecido". AWS continúa contratando ingenieros de software. El número de ofertas para
+          desarrolladores junior ha caído ~60% desde 2022, pero la demanda de seniors con capacidad de
+          integrar IA ha crecido. El trabajo cambió, no se fue.</span>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">06</span>
+        </div>
+        <span class="item-date">2024 – 2025</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Satya_Nadella.jpg/320px-Satya_Nadella.jpg" alt="Satya Nadella" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Satya Nadella</span>
+            <span class="cargo">CEO de Microsoft</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>I'd say maybe 20%, 30% of the code that is inside of our repos today and some of our projects are probably all written by software.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> Microsoft invirtió ~$13,000M en OpenAI y vende GitHub Copilot,
+          Azure AI y Microsoft 365 Copilot. El mensaje de que "el código se escribe solo" valida su
+          tesis de inversión y presiona a las empresas a adoptar su ecosistema para no quedarse atrás.
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> Nótese que Nadella no dice "AI" — dice "software". Y no especifica
+          si ese código llega a producción o si requiere revisión. El mismo Microsoft sigue empleando
+          a más de 100,000 ingenieros. En 2025, Microsoft reportó un aumento en su plantilla técnica,
+          no un recorte.</span>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">07</span>
+        </div>
+        <span class="item-date">Enero 2025</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Sam_Altman_CropEdit_James_Tamim.jpg/320px-Sam_Altman_CropEdit_James_Tamim.jpg" alt="Sam Altman" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Sam Altman</span>
+            <span class="cargo">CEO de OpenAI</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>Programming at the beginning of 2025 and at the end of 2025 will be very different.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> OpenAI necesitaba justificar valoraciones de $80B+ y mantener
+          el interés en GPT-4, GPT-5 y sus APIs. Si programar es "muy diferente", las empresas deben
+          comprar más tokens, más APIs, más productos OpenAI. Cada predicción es un argumento de venta.
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> ¿Programar es "muy diferente" a finales de 2025? Las herramientas
+          mejoraron, sí. Pero los programadores no desaparecieron. McKinsey reportó un aumento del 34%
+          en la demanda de desarrolladores. Lo que cambió no fue la necesidad de programar, sino las
+          herramientas para hacerlo. El mismo Altman dijo en 2025 que los programadores son 10x más
+          productivos con IA — productivos, no reemplazados.</span>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">08</span>
+        </div>
+        <span class="item-date">Marzo 2025</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Dario_Amodei_%28cropped%29.jpg/320px-Dario_Amodei_%28cropped%29.jpg" alt="Dario Amodei" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Dario Amodei</span>
+            <span class="cargo">CEO de Anthropic</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>In three to six months, AI is writing 90 percent of the code. And in twelve months, we may be in a world where AI is writing essentially all of the code.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> Anthropic acababa de levantar $3,500M y competía directamente
+          con OpenAI. Su producto estrella es Claude (asistente de código). Una predicción tan agresiva
+          posiciona a Anthropic como líder del cambio, atrae inversión y presiona a empresas a adoptar
+          Claude antes de que sea "demasiado tarde".
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> Marzo 2025 + 12 meses = Marzo 2026. No estamos en un mundo donde "AI
+          escribe todo el código". Los desarrolladores siguen escribiendo, revisando y depurando código.
+          Según Bain, la adopción real de IA en desarrollo de software está en 10-15% de productividad,
+          no en 90% de automatización. Los plazos de Amodei no se cumplieron.</span>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">09</span>
+        </div>
+        <span class="item-date">Enero 2025</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Mark_Zuckerberg_F8_2019_Keynote_%2832830578717%29_%28cropped%29.jpg/320px-Mark_Zuckerberg_F8_2019_Keynote_%2832830578717%29_%28cropped%29.jpg" alt="Mark Zuckerberg" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Mark Zuckerberg</span>
+            <span class="cargo">CEO de Meta</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>Probably in 2025, we at Meta… are going to have an AI that can effectively be a sort of midlevel engineer that you have at your company that can write code.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> Meta necesitaba justificar su giro masivo hacia IA y su
+          modelo Llama de código abierto. Si Meta tiene "AI engineers de nivel medio", los inversores
+          ven retorno a los miles de millones invertidos en GPUs y centros de datos. El relato también
+          presiona a competidores y atrae talento que quiera trabajar con "IA de última generación".
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> Meta no anunció ningún "AI midlevel engineer" reemplazando humanos
+          en 2025. De hecho, Meta sigue contratando ingenieros de software activamente. El mismo Zuckerberg
+          matizó después que estas IAs "aumentan" el trabajo, no lo reemplazan. El titular ("midlevel
+          engineer") fue mucho más lejos que la implementación real.</span>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="item">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">10</span>
+        </div>
+        <span class="item-date">Abril 2025</span>
+        <div class="item-persona">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Eric_Schmidt_2023.jpg/320px-Eric_Schmidt_2023.jpg" alt="Eric Schmidt" loading="lazy" />
+          <div class="info">
+            <span class="nombre">Eric Schmidt</span>
+            <span class="cargo">Ex-CEO de Google</span>
+          </div>
+        </div>
+        <div class="prophecy">
+          <span class="prophecy-icon">❝</span>
+          <blockquote>Autonomous agents will replace most programmers within a year… we're just six years away from superintelligence.</blockquote>
+        </div>
+        <div class="contexto">
+          <strong>Interés comercial:</strong> Schmidt ya no dirige Google. Ahora es inversor, conferencista
+          y autor. Sus predicciones generan titulares que mantienen su relevancia mediática, impulsan
+          ventas de sus libros y lo posicionan como "visionario" en el circuito de conferencias.
+          Cuanto más extremo el pronóstico, más atención recibe.
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content"><strong>Realidad:</strong> Abril 2025 + 1 año = Abril 2026. La mayoría de los programadores
+          no han sido reemplazados. Los "autonomous agents" son aún experimentales, con errores y
+          supervisión humana obligatoria en entornos productivos. Schmidt ha hecho predicciones
+          agresivas desde 2010 — algunas se cumplieron, otras no. El plazo de "1 año" fue otro fracaso.</span>
+        </div>
+      </article>
+
+      <!-- 11 - Summary -->
+      <article class="item summary">
+        <div class="item-marker">
+          <span class="item-dot"></span>
+          <span class="item-num">11</span>
+        </div>
+        <span class="item-date">2026 — La realidad actual</span>
+        <div class="item-persona">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=100&h=100&fit=crop&crop=center" alt="Coding" loading="lazy" />
+          <div class="info">
+            <span class="nombre">¿Qué pasó realmente?</span>
+            <span class="cargo">Datos y voces sensatas</span>
+          </div>
+        </div>
+        <div class="prophecy" style="border-left-color: var(--reality); background: var(--reality-bg);">
+          <span class="prophecy-icon" style="color: var(--reality);">❝</span>
+          <blockquote>As coding becomes easier, more people should code, not fewer! — Andrew Ng, 2025</blockquote>
+        </div>
+        <div class="contexto">
+          No todos los líderes compraron el hype. <strong>Sundar Pichai</strong> (Google) dijo:
+          "AI is a tool for coders, not a replacement. It'll help more people become programmers."
+          La evidencia respalda una visión más matizada que los titulares apocalípticos.
+        </div>
+        <div class="reality">
+          <span class="reality-icon">◆</span>
+          <span class="reality-content">
+            <strong>Lo que los datos dicen:</strong>
+            <ul class="data-list">
+              <li><span class="data-tag">Bain</span> La IA mejora la productividad real entre 10-15%, no 10x</li>
+              <li><span class="data-tag">CodeRabbit</span> Código generado por IA: 1.7× más bugs que el humano</li>
+              <li><span class="data-tag">METR</span> Desarrolladores senior con IA: 19% más lentos en tareas complejas</li>
+              <li><span class="data-tag">McKinsey</span> Demanda de desarrolladores creció 34%</li>
+              <li><span class="data-tag">Junior</span> Ofertas cayeron 60% desde 2022; roles senior con IA se dispararon</li>
+            </ul>
+            <strong>Moraleja:</strong> La IA no eliminó al programador. Cambió lo que significa programar.
+            Quien entiende el problema, diseña la arquitectura y sabe integrar herramientas de IA es más
+            valioso que nunca. El código se escribe más rápido, pero los bugs, la arquitectura, la seguridad
+            y el criterio humano siguen siendo insustituibles.
+          </span>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="footer">
+      Línea del tiempo crítica · curso DEVIAAgentes · Basada en hechos, declaraciones públicas y estudios verificables.
+    </p>
+
+  </main>
+
+  <script>
+    const items = document.querySelectorAll('.item');
+    const progressBar = document.getElementById('progressBar');
+
+    const revealItems = () => {
+      const scrollY = window.scrollY;
+      const winH = window.innerHeight;
+      const docH = document.documentElement.scrollHeight;
+
+      // Progress bar
+      const pct = Math.min(scrollY / (docH - winH), 1);
+      progressBar.style.width = (pct * 100) + '%';
+
+      // Reveal items with staggered delay
+      items.forEach((item, i) => {
+        const rect = item.getBoundingClientRect();
+        const threshold = winH - 100;
+        if (rect.top < threshold) {
+          const delay = Math.min(i * 60, 300);
+          item.style.transitionDelay = delay + 'ms';
+          item.classList.add('visible');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealItems, { passive: true });
+    window.addEventListener('resize', revealItems);
+    window.addEventListener('load', revealItems);
+  </script>
+</body>
+</html>
