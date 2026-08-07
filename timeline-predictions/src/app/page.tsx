@@ -1,170 +1,159 @@
 import { timelineEvents } from "@/data/predictions";
+import StickyHeader from "@/components/sticky-header";
 
 const avatarGradients: Record<string, string> = {
   "sam-altman": "from-emerald-400 to-teal-600",
   "emad-mostaque": "from-purple-400 to-indigo-600",
   "elon-musk": "from-sky-400 to-blue-600",
+  "elon-musk-2026": "from-sky-400 to-blue-600",
   "sundar-pichai": "from-blue-400 to-blue-700",
+  "thomas-dohmke": "from-rose-400 to-red-600",
   "mark-zuckerberg": "from-blue-500 to-indigo-800",
-  "mustafa-suleyman": "from-cyan-400 to-blue-600",
   "jensen-huang": "from-green-400 to-green-700",
   "matt-garman": "from-orange-400 to-orange-700",
   "satya-nadella": "from-sky-400 to-cyan-700",
   "dario-amodei": "from-violet-400 to-purple-700",
+  "eric-schmidt": "from-amber-400 to-orange-600",
 };
 
 const avatarInitials: Record<string, string> = {
   "sam-altman": "SA",
   "emad-mostaque": "EM",
   "elon-musk": "EM",
+  "elon-musk-2026": "EM",
   "sundar-pichai": "SP",
+  "thomas-dohmke": "TD",
   "mark-zuckerberg": "MZ",
-  "mustafa-suleyman": "MS",
   "jensen-huang": "JH",
   "matt-garman": "MG",
   "satya-nadella": "SN",
   "dario-amodei": "DA",
+  "eric-schmidt": "ES",
 };
 
-function Avatar({ image }: { image: string }) {
+function Avatar({ image, className }: { image: string; className?: string }) {
   const gradient = avatarGradients[image] ?? "from-gray-400 to-gray-600";
   const initials = avatarInitials[image] ?? "??";
   return (
-    <div className={`flex size-14 shrink-0 items-center justify-center rounded-full bg-linear-to-br ${gradient} text-sm font-bold text-white shadow-lg ring-4 ring-zinc-800`}>
+    <div
+      className={`flex items-center justify-center rounded-full bg-linear-to-br font-bold text-white shadow-lg ring-4 ring-ink ${gradient} ${className ?? "size-14 text-sm"}`}
+    >
       {initials}
     </div>
   );
 }
 
-function QuoteIcon() {
+function Stamp() {
   return (
-    <svg className="size-5 shrink-0 opacity-50" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311C9.591 11.69 11 13.166 11 15c0 1.933-1.567 3.5-3.5 3.5-1.271 0-2.404-.655-2.917-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311C19.591 11.69 21 13.166 21 15c0 1.933-1.567 3.5-3.5 3.5-1.271 0-2.404-.655-2.917-1.179z" />
-    </svg>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -top-3 right-4 hidden -rotate-6 rounded border-2 border-flame px-3 py-1 font-mono text-xs font-bold tracking-[0.3em] text-flame uppercase select-none opacity-80 sm:block"
+    >
+      Incumplida
+    </div>
   );
 }
 
-function TimelineCard({ event, index }: { event: typeof timelineEvents[0]; index: number }) {
-  const isLeft = index % 2 === 0;
-
+function FolioCard({ event }: { event: (typeof timelineEvents)[0] }) {
   return (
-    <div className="group relative">
-      <div className={`flex items-center gap-6 ${isLeft ? "flex-row" : "flex-row-reverse"}`}>
-        <div className={`hidden w-1/2 lg:block ${isLeft ? "text-right" : "text-left"}`}>
-          {isLeft ? (
-            <div className="space-y-3">
-              <span className="inline-block rounded-full bg-zinc-800 px-3 py-1 text-xs font-medium text-zinc-400">
-                {event.date}
-              </span>
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 backdrop-blur-sm transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900/80">
-                <div className="mb-3 flex items-center gap-3">
-                  <Avatar image={event.image} />
-                  <div>
-                    <p className="font-semibold text-zinc-100">{event.figure}</p>
-                    <p className="text-sm text-zinc-500">{event.role}, {event.company}</p>
-                  </div>
-                </div>
-                <div className="flex gap-2">
-                  <QuoteIcon />
-                  <p className="text-sm italic leading-relaxed text-zinc-300">
-                    &ldquo;{event.quote}&rdquo;
-                  </p>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-zinc-500">
-                  {event.context}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <span className="inline-block rounded-full bg-emerald-950/50 px-3 py-1 text-xs font-medium text-emerald-400">
-                Realidad
-              </span>
-              <div className="rounded-2xl border border-emerald-900/30 bg-emerald-950/20 p-6 backdrop-blur-sm transition-all duration-300 hover:border-emerald-800/50 hover:bg-emerald-950/40">
-                <p className="text-sm leading-relaxed text-zinc-300">
-                  {event.reality}
-                </p>
-              </div>
-            </div>
-          )}
+    <article className="relative rounded-xl border border-line bg-surface">
+      <Stamp />
+
+      <div className="flex items-center gap-4 border-b border-line p-5">
+        <Avatar image={event.image} className="size-12 text-xs" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-semibold text-bone">{event.figure}</p>
+          <p className="truncate text-sm text-muted">
+            {event.role} · {event.company}
+          </p>
+        </div>
+        <time className="shrink-0 font-mono text-[11px] tracking-wider text-muted">
+          {event.date}
+        </time>
+      </div>
+
+      <div className="space-y-5 p-5">
+        <div>
+          <p className="mb-2 font-mono text-[11px] font-semibold tracking-[0.25em] text-flame uppercase">
+            Profecía
+          </p>
+          <p className="font-display text-xl leading-snug text-bone italic">
+            <span className="mr-1 font-display text-2xl text-flame not-italic">&ldquo;</span>
+            {event.quote}
+          </p>
         </div>
 
-        <div className="flex shrink-0 flex-col items-center">
-          <div className={`z-10 flex size-10 items-center justify-center rounded-full border-2 transition-all duration-300 group-hover:scale-110`}
-          style={{
-            borderColor: event.color,
-            backgroundColor: `${event.color}20`,
-          }}>
-            <div className="size-2 rounded-full" style={{ backgroundColor: event.color }} />
+        <p className="text-sm leading-relaxed text-muted">
+          <span className="font-mono text-[11px] font-semibold tracking-[0.25em] text-bone uppercase">El detonante · </span>
+          {event.context}
+        </p>
+
+        <p className="text-sm leading-relaxed text-muted">
+          <span className="font-mono text-[11px] font-semibold tracking-[0.25em] text-bone uppercase">El negocio detrás · </span>
+          {event.interest}
+        </p>
+      </div>
+
+      <div aria-hidden="true" className="mx-5 border-t-2 border-dashed border-line" />
+
+      <div className="relative p-5">
+        <p className="mb-2 font-mono text-[11px] font-semibold tracking-[0.25em] text-verify uppercase">
+          Realidad
+        </p>
+        <p className="text-sm leading-relaxed text-bone/90">{event.reality}</p>
+      </div>
+    </article>
+  );
+}
+
+function Stub({ event, index }: { event: (typeof timelineEvents)[0]; index: number }) {
+  const num = String(index + 1).padStart(2, "0");
+  return (
+    <div className="flex h-full flex-col justify-center gap-4">
+      <p className="font-mono text-[11px] font-semibold tracking-[0.3em] text-muted uppercase">
+        Folio {num} / {String(timelineEvents.length).padStart(2, "0")}
+      </p>
+      <div className="flex items-center gap-5">
+        <Avatar image={event.image} className="size-20 text-2xl" />
+        <div>
+          <p className="font-display text-3xl text-bone">{event.figure}</p>
+          <p className="mt-1 text-sm text-muted">
+            {event.role} · {event.company}
+          </p>
+          <p className="mt-2 font-mono text-xs text-muted">
+            {event.date} <span className="text-line">—</span>{" "}
+            <span className="text-flame">sin cumplir</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TimelineItem({ event, index }: { event: (typeof timelineEvents)[0]; index: number }) {
+  const isLeft = index % 2 === 0;
+  return (
+    <div className="relative">
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 z-10 hidden size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-ink lg:block"
+        style={{ borderColor: event.color }}
+      >
+        <div className="mx-auto mt-[3px] size-1.5 rounded-full" style={{ backgroundColor: event.color }} />
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className={isLeft ? "lg:col-start-1" : "lg:col-start-2"}>
+          <div className="lg:hidden">
+            <FolioCard event={event} />
+          </div>
+          <div className="hidden lg:block">
+            {isLeft ? <FolioCard event={event} /> : <Stub event={event} index={index} />}
           </div>
         </div>
-
-        <div className={`hidden w-1/2 lg:block ${isLeft ? "text-left" : "text-right"}`}>
-          {!isLeft ? (
-            <div className="space-y-3">
-              <span className="inline-block rounded-full bg-zinc-800 px-3 py-1 text-xs font-medium text-zinc-400">
-                {event.date}
-              </span>
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 backdrop-blur-sm transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900/80">
-                <div className="mb-3 flex items-center gap-3">
-                  <Avatar image={event.image} />
-                  <div>
-                    <p className="font-semibold text-zinc-100">{event.figure}</p>
-                    <p className="text-sm text-zinc-500">{event.role}, {event.company}</p>
-                  </div>
-                </div>
-                <div className="flex gap-2">
-                  <QuoteIcon />
-                  <p className="text-sm italic leading-relaxed text-zinc-300">
-                    &ldquo;{event.quote}&rdquo;
-                  </p>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-zinc-500">
-                  {event.context}
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <span className="inline-block rounded-full bg-emerald-950/50 px-3 py-1 text-xs font-medium text-emerald-400">
-                Realidad
-              </span>
-              <div className="rounded-2xl border border-emerald-900/30 bg-emerald-950/20 p-6 backdrop-blur-sm transition-all duration-300 hover:border-emerald-800/50 hover:bg-emerald-950/40">
-                <p className="text-sm leading-relaxed text-zinc-300">
-                  {event.reality}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className="w-full lg:hidden space-y-3">
-          <div className="flex items-center gap-3">
-            <Avatar image={event.image} />
-            <div className="flex-1">
-              <div className="flex items-center justify-between">
-                <p className="font-semibold text-zinc-100">{event.figure}</p>
-                <span className="rounded-full bg-zinc-800 px-2.5 py-0.5 text-xs text-zinc-400">
-                  {event.date}
-                </span>
-              </div>
-              <p className="text-sm text-zinc-500">{event.role}, {event.company}</p>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
-            <div className="flex gap-2">
-              <QuoteIcon />
-              <p className="text-sm italic leading-relaxed text-zinc-300">
-                &ldquo;{event.quote}&rdquo;
-              </p>
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-zinc-500">{event.context}</p>
-          </div>
-          <div className="rounded-2xl border border-emerald-900/30 bg-emerald-950/20 p-4">
-            <span className="mb-2 inline-block rounded-full bg-emerald-950/50 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-              Realidad
-            </span>
-            <p className="text-sm leading-relaxed text-zinc-300">{event.reality}</p>
+        <div className={isLeft ? "lg:col-start-2" : "lg:col-start-1"}>
+          <div className="hidden lg:block">
+            {isLeft ? <Stub event={event} index={index} /> : <FolioCard event={event} />}
           </div>
         </div>
       </div>
@@ -174,126 +163,164 @@ function TimelineCard({ event, index }: { event: typeof timelineEvents[0]; index
 
 function TimelineLine() {
   return (
-    <div className="absolute left-1/2 top-0 hidden h-full -translate-x-1/2 lg:block">
-      <div className="h-full w-px bg-linear-to-b from-transparent via-zinc-700 to-transparent" />
-    </div>
+    <div aria-hidden="true" className="absolute top-0 left-1/2 hidden h-full w-px -translate-x-1/2 bg-linear-to-b from-transparent via-line to-transparent lg:block" />
   );
 }
 
-function IntroSection() {
+function Hero() {
   return (
-    <div className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-900/20 via-transparent to-transparent" />
-      <div className="relative mx-auto max-w-3xl px-4 pt-24 pb-16 text-center sm:px-6 lg:pt-32 lg:pb-20">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-4 py-1.5 text-sm text-zinc-400">
-          <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-          Noviembre 2022 — Presente
-        </div>
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl lg:text-6xl">
-          <span className="block">Profecías Incumplidas</span>
-          <span className="mt-3 block bg-linear-to-r from-emerald-400 to-cyan-300 bg-clip-text text-2xl font-normal text-transparent sm:text-3xl">
-            La línea del tiempo de los que anunciaron el fin de los programadores
-          </span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
-          Desde que ChatGPT irrumpió, los CEOs de las empresas tecnológicas más grandes del mundo
-          compitieron por ver quién profetizaba más fuerte el fin de la programación humana.
-          Cada declaración buscaba inflar las expectativas de sus empresas. Esta es la cronología
-          de cómo se equivocaron — y cómo los desarrolladores no solo siguen aquí, sino que
-          somos más que nunca.
+    <section className="relative overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,75,50,0.08),_transparent_60%)]" />
+      <div className="relative mx-auto max-w-3xl px-4 pt-16 pb-12 text-center sm:px-6 lg:pt-24 lg:pb-16">
+        <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 font-mono text-xs tracking-[0.2em] text-muted uppercase">
+          <span className="size-1.5 rounded-full bg-flame" aria-hidden="true" />
+          Noviembre 2022 — Junio 2026
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-zinc-500">
+        <h1 className="font-display text-5xl font-semibold tracking-tight text-bone sm:text-6xl lg:text-7xl">
+          Profecías
+          <span className="block text-flame italic">Incumplidas</span>
+        </h1>
+        <p className="mt-6 font-display text-xl leading-relaxed text-bone/90 italic sm:text-2xl">
+          La línea del tiempo de los que anunciaron el fin de los programadores
+        </p>
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted">
+          Desde que ChatGPT irrumpió, los CEOs de las tecnológicas más grandes del mundo compitieron
+          por ver quién profetizaba más fuerte el fin de la programación humana. Cada declaración
+          inflaba las expectativas de sus empresas. Esta es la cronología de cómo se equivocaron
+          — y de por qué los desarrolladores no solo siguen aquí, sino que son más que nunca.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-6 font-mono text-xs text-muted">
           <span className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-emerald-400" /> Predicción
+            <span className="size-2 rounded-full bg-flame" aria-hidden="true" /> Profecía
           </span>
           <span className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-amber-400" /> Contexto empresarial
+            <span className="size-2 rounded-full bg-bone" aria-hidden="true" /> El negocio detrás
           </span>
           <span className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-zinc-600" /> Realidad
+            <span className="size-2 rounded-full bg-verify" aria-hidden="true" /> Realidad
           </span>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-function StatsBar() {
-  const totalFigured = timelineEvents.length;
+function Scoreboard() {
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-12 sm:px-6">
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 text-center">
-          <p className="text-2xl font-bold text-zinc-100">{totalFigured}</p>
-          <p className="text-xs text-zinc-500">Figuras que predijeron el fin</p>
+    <section aria-label="Marcador" className="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+        <div className="bg-surface p-5 text-center">
+          <p className="font-display text-3xl text-flame">{timelineEvents.length}</p>
+          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Predicciones emitidas</p>
         </div>
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 text-center">
-          <p className="text-2xl font-bold text-zinc-100">0</p>
-          <p className="text-xs text-zinc-500">Predicciones cumplidas</p>
+        <div className="bg-surface p-5 text-center">
+          <p className="font-display text-3xl text-verify">0</p>
+          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Cumplidas</p>
         </div>
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 text-center">
-          <p className="text-2xl font-bold text-emerald-400">100M+</p>
-          <p className="text-xs text-zinc-500">Desarrolladores en GitHub (2025)</p>
+        <div className="bg-surface p-5 text-center">
+          <p className="font-display text-3xl text-bone">180M+</p>
+          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Desarrolladores en GitHub (2025)</p>
         </div>
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 text-center">
-          <p className="text-2xl font-bold text-emerald-400">12%</p>
-          <p className="text-xs text-zinc-500">Crecimiento empleos tech (2024)</p>
+        <div className="bg-surface p-5 text-center">
+          <p className="font-display text-3xl text-bone">+400K</p>
+          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Empleos de dev en EE.UU. desde 2022</p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-function SourceSection() {
+function ClosingSection() {
+  const dataPoints = [
+    ["TPRI · BU", "Los empleos de desarrollador en EE.UU. crecieron en más de 400.000 desde que salió ChatGPT (2022): 2,5 millones en febrero de 2026, máximo histórico."],
+    ["GitHub", "Octoverse 2025: 180M+ desarrolladores. Se une uno nuevo cada segundo; el 80% de los nuevos usa Copilot en su primera semana."],
+    ["Indeed", "Las ofertas de software en EE.UU. subieron ~15% desde febrero de 2025 mientras las totales cayeron 7%. El 71% de la recuperación es de roles senior y de IA."],
+    ["CodeRabbit", "El código generado por IA contiene 1,7× más bugs que el escrito por humanos."],
+    ["Bain", "Las ganancias reales de productividad con asistentes de IA: 10-15%, no 10×."],
+  ];
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-8">
-        <h2 className="text-lg font-semibold text-zinc-100">Fuentes</h2>
-        <ul className="mt-4 space-y-2 text-sm text-zinc-500">
-          <li>• World Government Summit 2024 — Jensen Huang, NVIDIA</li>
-          <li>• Town Hall interno AWS filtrado — Matt Garman, Amazon (agosto 2024)</li>
-          <li>• &ldquo;60 Minutes Australia&rdquo; — Emad Mostaque, Stability AI (marzo 2023)</li>
-          <li>• Microsoft Ignite 2024 — Satya Nadella, Microsoft</li>
-          <li>• Google I/O 2023 — Sundar Pichai, Google</li>
-          <li>• GitHub Octoverse Report 2024 — Crecimiento de desarrolladores</li>
-          <li>• Bureau of Labor Statistics EE.UU. — Crecimiento empleo tech 2024</li>
-          <li>• Financial Times, Bloomberg, Reuters — Reportes de contrataciones tech</li>
+    <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+        <p className="mb-4 font-mono text-[11px] font-semibold tracking-[0.3em] text-verify uppercase">
+          ¿Qué pasó realmente?
+        </p>
+        <blockquote className="font-display text-2xl leading-snug text-bone italic">
+          <span className="mr-1 font-display text-3xl text-verify not-italic">&ldquo;</span>
+          A medida que programar se vuelve más fácil, más gente debería programar, no menos.
+          <span className="ml-1 font-display text-3xl text-verify not-italic">&rdquo;</span>
+        </blockquote>
+        <p className="mt-3 text-right font-mono text-xs text-muted">— Andrew Ng, fundador de DeepLearning.AI (2025)</p>
+
+        <ul className="mt-8 space-y-3 border-t border-line pt-6">
+          {dataPoints.map(([tag, text]) => (
+            <li key={tag} className="flex gap-3 text-sm leading-relaxed text-bone/85">
+              <span className="mt-0.5 h-fit shrink-0 rounded bg-surface-2 px-2 py-0.5 font-mono text-[11px] font-semibold text-verify">
+                {tag}
+              </span>
+              {text}
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-8 border-t border-line pt-6 text-sm leading-relaxed text-muted">
+          La IA no eliminó a los programadores. Los hizo más productivos, y el software que producen
+          genera tanta demanda nueva que hace falta más gente, no menos. Las empresas que anunciaban
+          el fin del código humano eran las mismas que vendían las herramientas de IA, los chips para
+          entrenarla o la nube para ejecutarla. Mientras predecían nuestra desaparición,
+          competían por contratarnos.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function SourcesSection() {
+  const sources = [
+    "GitHub Octoverse 2025 — 180M+ desarrolladores y crecimiento récord",
+    "TPRI, Boston University (2026) — Empleo de desarrolladores en EE.UU.: +400K desde 2022",
+    "Indeed Hiring Lab (julio 2026) — Rebote de ofertas de software y roles senior con IA",
+    "CNBC (2022) y Freethink (2023) — Thomas Dohmke, GitHub: 80% del código con Copilot",
+    "World Government Summit 2024 — Jensen Huang, NVIDIA",
+    "Town hall interno de AWS filtrado (agosto 2024) — Matt Garman",
+    "“60 Minutes Australia” (marzo 2023) — Emad Mostaque, Stability AI",
+    "Microsoft Ignite 2024 — Satya Nadella",
+    "Google I/O 2023 — Sundar Pichai",
+    "All-hands de xAI filtrado (junio 2026) — Elon Musk",
+    "CodeRabbit (2025) y Bain — Estudios de calidad del código generado por IA",
+  ];
+  return (
+    <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
+      <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+        <h2 className="font-display text-2xl text-bone">Fuentes</h2>
+        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+          {sources.map((source) => (
+            <li key={source}>• {source}</li>
+          ))}
         </ul>
       </div>
-    </div>
+    </section>
   );
 }
 
 export default function Home() {
   return (
     <div className="min-h-screen">
-      <IntroSection />
-      <StatsBar />
-
-      <div className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        <TimelineLine />
-        <div className="relative space-y-16 lg:space-y-24">
-          {timelineEvents.map((event, index) => (
-            <TimelineCard key={event.image} event={event} index={index} />
-          ))}
-        </div>
-
-        <div className="mt-16 rounded-2xl border border-zinc-800 bg-linear-to-br from-zinc-900 to-zinc-950 p-8 text-center">
-          <div className="mx-auto max-w-2xl">
-            <h2 className="text-xl font-bold text-zinc-100">¿Qué pasó realmente?</h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-              La IA no eliminó a los programadores. Los hizo más productivos. Las empresas que
-              anunciaban el fin del código humano eran las mismas que vendían las herramientas
-              de IA, los chips para entrenarla o la nube para ejecutarla. Mientras predecían
-              nuestra desaparición, competían por contratarnos.
-            </p>
+      <StickyHeader total={timelineEvents.length} />
+      <main>
+        <Hero />
+        <Scoreboard />
+        <div className="relative mx-auto max-w-6xl px-4 pb-8 sm:px-6">
+          <TimelineLine />
+          <div className="relative space-y-16 lg:space-y-24">
+            {timelineEvents.map((event, index) => (
+              <TimelineItem key={event.id} event={event} index={index} />
+            ))}
           </div>
         </div>
-      </div>
-
-      <SourceSection />
-
-      <footer className="border-t border-zinc-800 py-8 text-center text-xs text-zinc-600">
+        <ClosingSection />
+        <SourcesSection />
+      </main>
+      <footer className="border-t border-line py-8 text-center font-mono text-xs text-muted">
         <p>Hecho con datos reales, citas verificables y cero hype.</p>
       </footer>
     </div>
