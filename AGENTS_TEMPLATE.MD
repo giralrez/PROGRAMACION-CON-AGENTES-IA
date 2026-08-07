@@ -1,5 +1,13 @@
+
+
 # [Nombre del proyecto]
 [Una o dos frases: qué es el proyecto y para quién. En lenguaje claro.]
+
+## instrucciones generales
+-  empieza siempre tu respuesta con el emoji 🤖
+-  responde siempre en español
+
+
 ## Stack
 - Lenguaje: [p. ej. TypeScript estricto]
 - Framework / runtime: [p. ej. Node 22 + Express 5]
