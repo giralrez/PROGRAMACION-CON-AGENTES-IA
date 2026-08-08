@@ -1,5 +1,9 @@
 # AGENTS.md - cursoDEVIAAgentes
 
+## instrucciones generales
+-  empieza siempre tu respuesta con el emoji 🤖
+-  responde siempre en español
+
 ## Contexto del Proyecto
 Curso en español sobre programación con IA / agentes de IA ("curso DEV IA Agentes"). Base de código/materiales del curso en español.
 
@@ -18,3 +22,5 @@ Curso en español sobre programación con IA / agentes de IA ("curso DEV IA Agen
 - Revisar subdirectorios en busca de package.json, requirements.txt, pyproject.toml, etc.
 - No hay comandos de lint/typecheck/test configurados en la raíz
 - Proyecto en español - comentarios/docs pueden estar en español
+
+## 

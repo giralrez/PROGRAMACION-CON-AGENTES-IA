@@ -1,23 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fraunces = Fraunces({
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
   title: "Profecías Incumplidas — La línea del tiempo de los que anunciaron el fin de los programadores",
-  description: "Desde que ChatGPT apareció, los CEOs de las empresas tecnológicas más grandes del mundo profetizaron el fin de los programadores. Esta es la línea del tiempo de cómo se equivocaron.",
+  description:
+    "Desde que ChatGPT irrumpió en 2022, los CEOs de las tecnológicas más grandes del mundo profetizaron el fin de los programadores. Esta es la cronología de cómo se equivocaron, y del negocio que había detrás de cada profecía.",
   openGraph: {
     title: "Profecías Incumplidas — La línea del tiempo",
-    description: "CEOs que anunciaron el fin de los programadores y cómo la realidad demostró lo contrario.",
+    description:
+      "12 predicciones sobre el fin de los programadores, el negocio detrás de cada una y la realidad que las desmintió.",
+    type: "website",
   },
 };
 
@@ -27,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <body className="bg-zinc-950 text-zinc-100">{children}</body>
+    <html lang="es" className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+      <body className="bg-ink text-bone">{children}</body>
     </html>
   );
 }
