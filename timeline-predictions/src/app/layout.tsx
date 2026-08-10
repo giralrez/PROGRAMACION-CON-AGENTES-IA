@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   title: "Profecías Incumplidas — La línea del tiempo de los que anunciaron el fin de los programadores",
   description:
     "Desde que ChatGPT irrumpió en 2022, los CEOs de las tecnológicas más grandes del mundo profetizaron el fin de los programadores. Esta es la cronología de cómo se equivocaron, y del negocio que había detrás de cada profecía.",
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
   openGraph: {
     title: "Profecías Incumplidas — La línea del tiempo",
     description:
@@ -36,7 +41,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+    <html
+      lang="es"
+      className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`,
+          }}
+        />
+      </head>
       <body className="bg-ink text-bone">{children}</body>
     </html>
   );

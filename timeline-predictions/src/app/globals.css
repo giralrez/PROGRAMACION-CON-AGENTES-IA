@@ -1,18 +1,40 @@
 @import "tailwindcss";
 
+:root {
+  --ink: #10131a;
+  --surface: #181d27;
+  --surface-2: #1e2533;
+  --bone: #e8e6df;
+  --muted: #8a93a5;
+  --line: #2a3140;
+  --flame: #ff4b32;
+  --verify: #34d399;
+}
+
+html[data-theme="light"] {
+  --ink: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #eceff4;
+  --bone: #171b24;
+  --muted: #5a6474;
+  --line: #d7dde6;
+  --flame: #d83a24;
+  --verify: #0d8a66;
+}
+
 @theme inline {
   --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --color-ink: #10131a;
-  --color-surface: #181d27;
-  --color-surface-2: #1e2533;
-  --color-bone: #e8e6df;
-  --color-muted: #8a93a5;
-  --color-line: #2a3140;
-  --color-flame: #ff4b32;
-  --color-verify: #34d399;
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-bone: var(--bone);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-flame: var(--flame);
+  --color-verify: var(--verify);
 }
 
 html {
@@ -32,4 +54,29 @@ body {
   outline: 2px solid var(--color-flame);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+.hit-highlight {
+  animation: hit-ring 3s ease-out;
+}
+
+@keyframes hit-ring {
+  0% {
+    box-shadow: 0 0 0 3px var(--color-verify);
+  }
+  70% {
+    box-shadow: 0 0 0 3px var(--color-verify);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hit-highlight {
+    animation: none;
+  }
 }

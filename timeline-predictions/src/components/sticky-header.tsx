@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ThemeToggle from "@/components/theme-toggle";
 
 export default function StickyHeader({ total }: { total: number }) {
   const [pct, setPct] = useState(0);
@@ -26,15 +27,18 @@ export default function StickyHeader({ total }: { total: number }) {
         <p className="font-mono text-xs font-semibold tracking-[0.2em] text-bone uppercase">
           Profecías Incumplidas
         </p>
-        <p className="flex items-center gap-3 font-mono text-[11px] text-muted">
-          <span>
-            <span className="text-flame">{total}</span> emitidas
-          </span>
-          <span aria-hidden="true">·</span>
-          <span>
-            <span className="text-verify">0</span> cumplidas
-          </span>
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="hidden items-center gap-3 font-mono text-[11px] text-muted sm:flex">
+            <span>
+              <span className="text-flame">{total}</span> emitidas
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              <span className="text-verify">0</span> cumplidas
+            </span>
+          </p>
+          <ThemeToggle />
+        </div>
       </div>
       <div className="h-[3px] w-full bg-line" role="progressbar" aria-label="Progreso de lectura" aria-valuenow={Math.round(pct * 100)} aria-valuemin={0} aria-valuemax={100}>
         <div
