@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import type { Prediction } from "@/data/predictions";
+import { avatarPhotos } from "@/data/avatar-images";
 import { EASE } from "@/components/motion/variants";
 
 const avatarGradients: Record<string, string> = {
@@ -36,11 +38,24 @@ const avatarInitials: Record<string, string> = {
 };
 
 export function Avatar({ image, className }: { image: string; className?: string }) {
+  const sizeClass = className ?? "size-14 text-sm";
+  const photo = avatarPhotos[image];
+
+  if (photo) {
+    return (
+      <div
+        className={`relative shrink-0 overflow-hidden rounded-full bg-surface-2 shadow-lg ring-4 ring-ink ${sizeClass}`}
+      >
+        <Image src={photo} alt="" fill sizes="160px" className="object-cover" loading="lazy" />
+      </div>
+    );
+  }
+
   const gradient = avatarGradients[image] ?? "from-gray-400 to-gray-600";
   const initials = avatarInitials[image] ?? "??";
   return (
     <div
-      className={`flex items-center justify-center rounded-full bg-linear-to-br font-bold text-white shadow-lg ring-4 ring-ink ${gradient} ${className ?? "size-14 text-sm"}`}
+      className={`flex items-center justify-center rounded-full bg-linear-to-br font-bold text-white shadow-lg ring-4 ring-ink ${gradient} ${sizeClass}`}
     >
       {initials}
     </div>
