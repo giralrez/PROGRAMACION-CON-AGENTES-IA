@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "motion/react";
 import type { Prediction } from "@/data/predictions";
 import TimelineControls from "@/components/timeline-controls";
 import { TimelineItem } from "@/components/timeline-item";
+import { EASE } from "@/components/motion/variants";
 
 function TimelineLine() {
   return (
-    <div
+    <motion.div
       aria-hidden="true"
-      className="absolute top-0 left-1/2 hidden h-full w-px -translate-x-1/2 bg-linear-to-b from-transparent via-line to-transparent lg:block"
+      initial={{ scaleY: 0 }}
+      whileInView={{ scaleY: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 1.1, ease: EASE }}
+      className="absolute top-0 left-1/2 -ml-px hidden h-full w-px origin-top bg-linear-to-b from-transparent via-line to-transparent lg:block"
     />
   );
 }
@@ -84,7 +90,15 @@ export default function TimelineSection({ events }: { events: Prediction[] }) {
             </p>
           ) : (
             filtered.map((event, index) => (
-              <TimelineItem key={event.id} event={event} index={index} total={events.length} />
+              <motion.div
+                key={event.id}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: Math.min(index * 0.08, 0.6), ease: EASE }}
+              >
+                <TimelineItem event={event} index={index} total={events.length} />
+              </motion.div>
             ))
           )}
         </div>

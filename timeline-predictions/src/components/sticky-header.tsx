@@ -1,28 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import ThemeToggle from "@/components/theme-toggle";
+import { EASE } from "@/components/motion/variants";
 
 export default function StickyHeader({ total }: { total: number }) {
+  const [scrolled, setScrolled] = useState(false);
   const [pct, setPct] = useState(0);
+  const { scrollY, scrollYProgress } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      setPct(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 24);
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    setPct(max > 0 ? Math.min(latest / max, 1) : 0);
+  });
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-sm">
+    <motion.header
+      initial={{ opacity: 0, y: -16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: EASE }}
+      className={`sticky top-0 z-50 border-b backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled ? "border-line bg-ink/90 shadow-md shadow-black/25" : "border-transparent bg-ink/70"
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <p className="font-mono text-xs font-semibold tracking-[0.2em] text-bone uppercase">
           Profecías Incumplidas
@@ -40,12 +43,19 @@ export default function StickyHeader({ total }: { total: number }) {
           <ThemeToggle />
         </div>
       </div>
-      <div className="h-[3px] w-full bg-line" role="progressbar" aria-label="Progreso de lectura" aria-valuenow={Math.round(pct * 100)} aria-valuemin={0} aria-valuemax={100}>
-        <div
-          className="h-full bg-linear-to-r from-flame to-verify"
-          style={{ width: `${pct * 100}%` }}
+      <div
+        className="h-[3px] w-full bg-line"
+        role="progressbar"
+        aria-label="Progreso de lectura"
+        aria-valuenow={Math.round(pct * 100)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <motion.div
+          className="h-full origin-left bg-linear-to-r from-flame to-verify"
+          style={{ scaleX: scrollYProgress, willChange: "transform" }}
         />
       </div>
-    </header>
+    </motion.header>
   );
 }

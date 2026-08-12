@@ -9,6 +9,7 @@
   --line: #2a3140;
   --flame: #ff4b32;
   --verify: #34d399;
+  --shadow-card: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
 }
 
 html[data-theme="light"] {
@@ -20,6 +21,7 @@ html[data-theme="light"] {
   --line: #d7dde6;
   --flame: #d83a24;
   --verify: #0d8a66;
+  --shadow-card: 0 8px 24px -6px rgba(15, 20, 30, 0.16);
 }
 
 @theme inline {
@@ -78,5 +80,12 @@ body {
   }
   .hit-highlight {
     animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

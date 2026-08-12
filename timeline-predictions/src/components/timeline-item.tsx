@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import type { Prediction } from "@/data/predictions";
+import { EASE } from "@/components/motion/variants";
 
 const avatarGradients: Record<string, string> = {
   "sam-altman": "from-emerald-400 to-teal-600",
@@ -64,7 +66,7 @@ function ShareButton({ event }: { event: Prediction }) {
     <button
       type="button"
       onClick={share}
-      className="shrink-0 rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[10px] tracking-wider text-muted transition-colors hover:border-flame hover:text-flame"
+      className="shrink-0 rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[10px] tracking-wider text-muted transition-[transform,color,border-color] duration-200 hover:scale-[1.03] hover:border-flame hover:text-flame active:scale-[0.96]"
       aria-label={`Compartir la predicción de ${event.figure}`}
     >
       {copied ? "copiado ✓" : "compartir"}
@@ -74,18 +76,27 @@ function ShareButton({ event }: { event: Prediction }) {
 
 function Stamp() {
   return (
-    <div
+    <motion.div
       aria-hidden="true"
-      className="pointer-events-none absolute -top-3 right-4 hidden -rotate-6 rounded border-2 border-flame px-3 py-1 font-mono text-xs font-bold tracking-[0.3em] text-flame uppercase select-none opacity-80 sm:block"
+      initial={{ opacity: 0, scale: 1.3 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.35, ease: EASE }}
+      className="pointer-events-none absolute -top-3 right-4 hidden select-none sm:block"
     >
-      Incumplida
-    </div>
+      <span className="block -rotate-6 rounded border-2 border-flame px-3 py-1 font-mono text-xs font-bold tracking-[0.3em] text-flame uppercase opacity-80">
+        Incumplida
+      </span>
+    </motion.div>
   );
 }
 
 export function FolioCard({ event }: { event: Prediction }) {
   return (
-    <article id={event.id} className="relative scroll-mt-24 rounded-xl border border-line bg-surface">
+    <article
+      id={event.id}
+      className="relative scroll-mt-24 rounded-xl border border-line bg-surface transition-[transform,box-shadow] duration-200 hover:scale-[1.015] hover:shadow-[var(--shadow-card)]"
+    >
       <Stamp />
 
       <div className="flex items-center gap-4 border-b border-line p-5">
@@ -126,12 +137,18 @@ export function FolioCard({ event }: { event: Prediction }) {
 
       <div aria-hidden="true" className="mx-5 border-t-2 border-dashed border-line" />
 
-      <div className="relative p-5">
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4, delay: 0.15, ease: EASE }}
+        className="relative p-5"
+      >
         <p className="mb-2 font-mono text-[11px] font-semibold tracking-[0.25em] text-verify uppercase">
           Realidad
         </p>
         <p className="text-sm leading-relaxed text-bone/90">{event.reality}</p>
-      </div>
+      </motion.div>
     </article>
   );
 }
@@ -164,13 +181,17 @@ export function TimelineItem({ event, index, total }: { event: Prediction; index
   const isLeft = index % 2 === 0;
   return (
     <div className="relative">
-      <div
+      <motion.div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 z-10 hidden size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-ink lg:block"
+        initial={{ scale: 0 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4, delay: 0.1, ease: EASE }}
+        className="absolute top-1/2 left-1/2 z-10 hidden size-4 -ml-2 -mt-2 rounded-full border-2 bg-ink lg:block"
         style={{ borderColor: event.color }}
       >
         <div className="mx-auto mt-[3px] size-1.5 rounded-full" style={{ backgroundColor: event.color }} />
-      </div>
+      </motion.div>
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
         <div className={isLeft ? "lg:col-start-1" : "lg:col-start-2"}>

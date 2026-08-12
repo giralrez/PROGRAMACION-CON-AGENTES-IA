@@ -1,5 +1,8 @@
 "use client";
 
+import { motion } from "motion/react";
+import { EASE } from "@/components/motion/variants";
+
 interface TimelineControlsProps {
   query: string;
   figure: string;
@@ -30,7 +33,13 @@ export default function TimelineControls({
   const hasFilters = query !== "" || figure !== "" || year !== "";
 
   return (
-    <div className="mb-10 rounded-xl border border-line bg-surface p-4 sm:p-5">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5, ease: EASE }}
+      className="mb-10 rounded-xl border border-line bg-surface p-4 sm:p-5"
+    >
       <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
         <div>
           <label htmlFor="timeline-search" className="mb-1 block font-mono text-[11px] tracking-[0.2em] text-muted uppercase">
@@ -90,12 +99,12 @@ export default function TimelineControls({
           <button
             type="button"
             onClick={onClear}
-            className="rounded-full border border-line px-3 py-1 font-mono text-[11px] tracking-wider text-muted transition-colors hover:border-flame hover:text-flame"
+            className="rounded-full border border-line px-3 py-1 font-mono text-[11px] tracking-wider text-muted transition-[transform,color,border-color] duration-200 hover:scale-[1.03] hover:border-flame hover:text-flame active:scale-[0.96]"
           >
             Limpiar filtros
           </button>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }

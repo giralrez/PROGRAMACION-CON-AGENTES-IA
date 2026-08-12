@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import MotionProvider from "@/components/motion/motion-provider";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -53,7 +54,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-ink text-bone">{children}</body>
+      <body className="bg-ink text-bone">
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

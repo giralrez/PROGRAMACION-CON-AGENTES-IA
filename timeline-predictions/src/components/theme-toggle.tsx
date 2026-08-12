@@ -31,7 +31,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isLight ? "Activar modo oscuro" : "Activar modo claro"}
-      className="rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[11px] tracking-wider text-muted transition-colors hover:border-flame hover:text-flame"
+      className="rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[11px] tracking-wider text-muted transition-[transform,color,border-color,background-color] duration-200 hover:scale-[1.03] hover:border-flame hover:text-flame active:scale-[0.96]"
     >
       {isLight ? "Oscuro" : "Claro"}
     </button>

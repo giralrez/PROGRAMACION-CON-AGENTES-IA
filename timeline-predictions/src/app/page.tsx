@@ -1,66 +1,32 @@
 import { timelineEvents } from "@/data/predictions";
 import StickyHeader from "@/components/sticky-header";
 import TimelineSection from "@/components/timeline-section";
-
-function Hero() {
-  return (
-    <section className="relative overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,75,50,0.08),_transparent_60%)]" />
-      <div className="relative mx-auto max-w-3xl px-4 pt-16 pb-12 text-center sm:px-6 lg:pt-24 lg:pb-16">
-        <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1.5 font-mono text-xs tracking-[0.2em] text-muted uppercase">
-          <span className="size-1.5 rounded-full bg-flame" aria-hidden="true" />
-          Noviembre 2022 — Junio 2026
-        </p>
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-bone sm:text-6xl lg:text-7xl">
-          Profecías
-          <span className="block text-flame italic">Incumplidas</span>
-        </h1>
-        <p className="mt-6 font-display text-xl leading-relaxed text-bone/90 italic sm:text-2xl">
-          La línea del tiempo de los que anunciaron el fin de los programadores
-        </p>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted">
-          Desde que ChatGPT irrumpió, los CEOs de las tecnológicas más grandes del mundo compitieron
-          por ver quién profetizaba más fuerte el fin de la programación humana. Cada declaración
-          inflaba las expectativas de sus empresas. Esta es la cronología de cómo se equivocaron
-          — y de por qué los desarrolladores no solo siguen aquí, sino que son más que nunca.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-6 font-mono text-xs text-muted">
-          <span className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-flame" aria-hidden="true" /> Profecía
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-bone" aria-hidden="true" /> El negocio detrás
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-verify" aria-hidden="true" /> Realidad
-          </span>
-        </div>
-      </div>
-    </section>
-  );
-}
+import Hero from "@/components/hero";
+import Reveal from "@/components/motion/reveal";
 
 function Scoreboard() {
   return (
     <section aria-label="Marcador" className="mx-auto max-w-4xl px-4 pb-16 sm:px-6">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
-        <div className="bg-surface p-5 text-center">
-          <p className="font-display text-3xl text-flame">{timelineEvents.length}</p>
-          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Predicciones emitidas</p>
+      <Reveal>
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+          <div className="bg-surface p-5 text-center">
+            <p className="font-display text-3xl text-flame">{timelineEvents.length}</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Predicciones emitidas</p>
+          </div>
+          <div className="bg-surface p-5 text-center">
+            <p className="font-display text-3xl text-verify">0</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Cumplidas</p>
+          </div>
+          <div className="bg-surface p-5 text-center">
+            <p className="font-display text-3xl text-bone">180M+</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Desarrolladores en GitHub (2025)</p>
+          </div>
+          <div className="bg-surface p-5 text-center">
+            <p className="font-display text-3xl text-bone">+400K</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Empleos de dev en EE.UU. desde 2022</p>
+          </div>
         </div>
-        <div className="bg-surface p-5 text-center">
-          <p className="font-display text-3xl text-verify">0</p>
-          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Cumplidas</p>
-        </div>
-        <div className="bg-surface p-5 text-center">
-          <p className="font-display text-3xl text-bone">180M+</p>
-          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Desarrolladores en GitHub (2025)</p>
-        </div>
-        <div className="bg-surface p-5 text-center">
-          <p className="font-display text-3xl text-bone">+400K</p>
-          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted uppercase">Empleos de dev en EE.UU. desde 2022</p>
-        </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -75,7 +41,7 @@ function ClosingSection() {
   ];
   return (
     <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+      <Reveal className="rounded-xl border border-line bg-surface p-6 sm:p-8">
         <p className="mb-4 font-mono text-[11px] font-semibold tracking-[0.3em] text-verify uppercase">
           ¿Qué pasó realmente?
         </p>
@@ -104,7 +70,7 @@ function ClosingSection() {
           entrenarla o la nube para ejecutarla. Mientras predecían nuestra desaparición,
           competían por contratarnos.
         </p>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -125,14 +91,14 @@ function SourcesSection() {
   ];
   return (
     <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
-      <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+      <Reveal className="rounded-xl border border-line bg-surface p-6 sm:p-8">
         <h2 className="font-display text-2xl text-bone">Fuentes</h2>
         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
           {sources.map((source) => (
             <li key={source}>• {source}</li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </section>
   );
 }
